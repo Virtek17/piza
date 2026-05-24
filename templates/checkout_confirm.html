@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B&W Pizza | Оформление заказа</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Навигация -->
+    <header>
+      <nav class="container">
+        <div class="logo">B&W <span>PIZZA</span></div>
+        <ul class="nav-links">
+          <li><a href="/">Каталог</a></li>
+          <li><a href="#">Своя пицца</a></li>
+          <li><a href="/checkout" class="active">Корзина</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Основной контент -->
+    <main
+      class="container"
+      style="max-width: 600px; margin: 0 auto; padding: 20px"
+    >
+      <section class="hero" style="text-align: center; margin-bottom: 30px">
+        <h1>Данные для доставки</h1>
+        <p>Пожалуйста, заполните форму, чтобы мы привезли пиццу горячей</p>
+      </section>
+
+      <!-- Форма отправляет данные методом POST на адрес /place-order -->
+      <form
+        action="/place-order"
+        method="POST"
+        style="
+          background: #f9f9f9;
+          padding: 30px;
+          border-radius: 8px;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        "
+      >
+        <div style="margin-bottom: 20px">
+          <label style="display: block; margin-bottom: 8px; font-weight: bold"
+            >Ваше имя *</label
+          >
+          <input
+            type="text"
+            name="name"
+            required
+            placeholder="Иван Иванович"
+            style="
+              width: 100%;
+              padding: 10px;
+              border: 1px solid #ccc;
+              border-radius: 4px;
+              font-size: 16px;
+              box-sizing: border-box;
+            "
+          />
+        </div>
+
+        <div style="margin-bottom: 20px">
+          <label style="display: block; margin-bottom: 8px; font-weight: bold"
+            >Номер телефона *</label
+          >
+          <input
+            type="tel"
+            name="phone"
+            required
+            placeholder="+7 (999) 999-99-99"
+            style="
+              width: 100%;
+              padding: 10px;
+              border: 1px solid #ccc;
+              border-radius: 4px;
+              font-size: 16px;
+              box-sizing: border-box;
+            "
+          />
+        </div>
+
+        <div style="margin-bottom: 20px">
+          <label style="display: block; margin-bottom: 8px; font-weight: bold"
+            >Адрес доставки *</label
+          >
+          <input
+            type="text"
+            name="address"
+            required
+            placeholder="Улица, дом, квартира"
+            style="
+              width: 100%;
+              padding: 10px;
+              border: 1px solid #ccc;
+              border-radius: 4px;
+              font-size: 16px;
+              box-sizing: border-box;
+            "
+          />
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #ddd; margin: 25px 0" />
+
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+          "
+        >
+          <span style="font-size: 18px; font-weight: bold"
+            >Итого к оплате:</span
+          >
+          <span style="font-size: 24px; font-weight: bold; color: #ff5e00"
+            >{{ total }} ₽</span
+          >
+        </div>
+
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <a href="/checkout" style="color: #666; text-decoration: none"
+            >← Вернуться в корзину</a
+          >
+          <button
+            type="submit"
+            style="
+              background: #ff5e00;
+              color: white;
+              border: none;
+              padding: 12px 28px;
+              border-radius: 5px;
+              cursor: pointer;
+              font-size: 16px;
+              font-weight: bold;
+            "
+          >
+            Подтвердить заказ
+          </button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

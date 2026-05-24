@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B&W Pizza | Корзина</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <style>
+      /* Стили для карточек в корзине */
+      .cart-items {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .pizza-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #ffffff;
+        padding: 15px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e0e0e0;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .pizza-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .pizza-info {
+        display: flex;
+        align-items: center;
+        gap: 20px; /* Расстояние между картинкой и названием */
+      }
+
+      .pizza-img {
+        width: 90px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 50%; /* Круглая картинка пиццы смотрится аппетитнее */
+        border: 2px solid #f0f0f0;
+      }
+
+      .pizza-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: #111111;
+        margin: 0;
+      }
+
+      .pizza-price {
+        font-size: 18px;
+        font-weight: 800;
+        color: #ff5e00; /* Фирменный оранжевый акцент */
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <div class="logo">B&W <span>PIZZA</span></div>
+        <ul class="nav-links">
+          <li><a href="/">Каталог</a></li>
+          <li><a href="#">Своя пицца</a></li>
+          <li><a href="/checkout" class="active">Корзина</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Ваша корзина</h1>
+      </section>
+
+      <!-- Проверяем условием: если в массиве cart что-то есть -->
+      {% if cart %}
+      <div class="cart-items">
+        <!-- Циклом выводим всё, что пользователь добавил в корзину -->
+        {% for item in cart %}
+        <div class="pizza-card">
+          <!-- Левая часть: картинка + название сгруппированы вместе -->
+          <div class="pizza-info">
+            <img
+              src="{{ item.image }}"
+              alt="{{ item.name }}"
+              class="pizza-img"
+            />
+            <h3 class="pizza-name">{{ item.name }}</h3>
+          </div>
+          <!-- Правая часть: цена -->
+          <span class="pizza-price">{{ item.price }} ₽</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div style="margin-top: 30px; text-align: right">
+        <h2>
+          Итого к оплате: <span style="color: #ff5e00">{{ total }} ₽</span>
+        </h2>
+        <br />
+        <a href="/clear-cart" style="color: red; margin-right: 20px"
+          >Очистить корзину</a
+        >
+        <a
+          href="/order-form"
+          style
+          style="
+            display: inline-block;
+            background: #ff5e00;
+            color: rgb(4, 0, 255);
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+          "
+          >Оформить заказ</a
+        >
+      </div>
+
+      {% else %}
+      <!-- Если массив cart пустой -->
+      <div style="text-align: center; margin-top: 50px">
+        <p style="font-size: 18px; color: #666">
+          В корзине пока пусто. Загляните в <a href="/">Каталог</a>!
+        </p>
+      </div>
+      {% endif %}
+    </main>
+  </body>
+</html>

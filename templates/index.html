@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B&W Pizza | Главная</title>
+    <!-- Во Flask стили подключаются через url_for -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Навигация -->
+    <header>
+      <nav class="container">
+        <div class="logo">B&W <span>PIZZA</span></div>
+        <ul class="nav-links">
+          <li><a href="/" class="active">Каталог</a></li>
+          <li><a href="#">Своя пицца</a></li>
+          <li><a href="/checkout">Корзина</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="container">
+      <section class="hero">
+        <h1>Наше Меню</h1>
+        <p>Выбирайте классику или создайте свой шедевр</p>
+      </section>
+
+      <!-- Сетка товаров -->
+      <div class="pizza-grid">
+        <!-- Используем цикл Flask (Jinja2) для вывода пицц из массива MENU -->
+        {% for pizza in pizzas %}
+        <div class="pizza-card">
+          <div class="pizza-image">
+            <img src="{{ pizza.image }}" alt="{{ pizza.name }}" />
+          </div>
+          <div class="pizza-info">
+            <h3>{{ pizza.name }}</h3>
+            <p class="description">{{ pizza.description }}</p>
+            <div class="card-footer">
+              <span class="price">{{ pizza.price }} ₽</span>
+              <!-- Ссылка теперь ведет на функцию добавления в корзину с ID пиццы -->
+              <a href="/add-to-cart/{{ pizza.id }}" class="add-to-cart-btn"
+                >В корзину</a
+              >
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../static/style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- Шапка такая же, как в index.html -->
+    <main>
+      <h1>Собери свою пиццу</h1>
+      <div class="constructor-container">
+        <div class="preview">
+          <img
+            src="https://via.placeholder.com/400/FF5733/FFFFFF?text=YOUR+PIZZA"
+            alt="Ваша пицца"
+          />
+        </div>
+        <div class="options">
+          <h3>Добавьте ингредиенты:</h3>
+          <label><input type="checkbox" /> Двойной сыр (+500₽)</label>
+          <label><input type="checkbox" /> Халапеньо (+400₽)</label>
+          <label><input type="checkbox" /> Бекон (+700₽)</label>
+          <label><input type="checkbox" /> Шампиньоны (+300₽)</label>
+          <hr />
+          <h3>Убрать из основы:</h3>
+          <label><input type="checkbox" /> Без лука</label>
+          <label><input type="checkbox" /> Без оливок</label>
+          <button class="order-btn">Добавить в заказ</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Скрипт для перенаправления -->
+    <script>
+      document
+        .querySelector(".order-btn")
+        .addEventListener("click", function () {
+          "checkout.html";
+          window.location.href = "cart.html";
+        });
+    </script>
+  </body>
+</html>
